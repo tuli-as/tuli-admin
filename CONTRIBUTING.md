@@ -1,6 +1,6 @@
 # Bidra
 
-Koden er ikke offentlig ennå. I dag er det bare Tuli som jobber her. Lisensen står i [README.md](README.md#lisens).
+Takk for at du vil bidra. Lisensen står i [README.md](README.md#lisens).
 
 Før en endring fra deg kan tas inn, godtar du bidragsavtalen, en Harmony-avtale. Du beholder opphavsretten, og Tuli kan
 bruke bidraget under alle lisenser. Hva den sier, og hvordan du godtar den, står i [CLA.md](CLA.md).
