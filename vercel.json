@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": [
+    "fra1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/daglig",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/cron/plugin/vipps",
+      "schedule": "30 6 * * *"
+    },
+    {
+      "path": "/api/cron/plugin/booking",
+      "schedule": "5 * * * *"
+    },
+    {
+      "path": "/api/cron/plugin/kurs",
+      "schedule": "25 * * * *"
+    },
+    {
+      "path": "/api/cron/varsler",
+      "schedule": "10 * * * *"
+    }
+  ]
+}

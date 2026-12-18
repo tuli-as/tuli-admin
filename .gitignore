@@ -1,0 +1,39 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js / build
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# env files (secrets live in Vercel; pull with `vercel env pull .env.local`)
+.env
+.env*.local
+
+# vercel
+.vercel
+
+# logs and debug
+npm-debug.log*
+*.log
+
+# local tooling
+.DS_Store
+.claude/settings.local.json
+
+# exports with customer data never go in the repo
+*customers_export*.csv
+*gift_cards_export*.csv
+.env*
+!.env.local.example
+
+# scratch scripts
+.tmp*
+.neon
+
+# den åpne kopien (npm run apen)
+/.apen/

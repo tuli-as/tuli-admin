@@ -1,0 +1,2015 @@
+{
+ "tools": [
+  {
+   "name": "bedriften",
+   "title": "Bedriften og nøkkelen",
+   "description": "Navnet på bedriften, hvilke funksjoner som er på, og hva denne nøkkelen har lov til. Start gjerne her.",
+   "scope": null,
+   "modules": [],
+   "notInHealth": false,
+   "changes": false,
+   "destructive": false,
+   "input": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "tjenester",
+   "title": "Tjenester som kan bestilles",
+   "description": "Tjenestene kundene kan bestille, med varighet, pris og hvem som utfører dem. Bruk tjeneste_id og behandler_id i ledige_tider og bestill_time.",
+   "scope": "timer:les",
+   "modules": [
+    "booking"
+   ],
+   "notInHealth": false,
+   "changes": false,
+   "destructive": false,
+   "input": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "ledige_tider",
+   "title": "Ledige tider",
+   "description": "Ledige starttider for en tjeneste fra og med én dato til og med en annen (høyst 14 dager), med de samme reglene som når kundene bestiller på nett (minste varsel, hvor langt fram). Tider er Oslo-tid.",
+   "scope": "timer:les",
+   "modules": [
+    "booking"
+   ],
+   "notInHealth": false,
+   "changes": false,
+   "destructive": false,
+   "input": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "tjeneste_id": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "fra": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Første dato, ÅÅÅÅ-MM-DD"
+     },
+     "til": {
+      "description": "Siste dato, ÅÅÅÅ-MM-DD (standard: samme som fra)",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "behandler_id": {
+      "description": "Bare denne behandleren",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     }
+    },
+    "required": [
+     "tjeneste_id",
+     "fra"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "timer_for_dag",
+   "title": "Timene en dag",
+   "description": "Timene som er bestilt en dag (standard i dag), med tid, tjeneste, behandler og status. Beskjeder fra kundene vises aldri.",
+   "scope": "timer:les",
+   "modules": [
+    "booking"
+   ],
+   "notInHealth": false,
+   "changes": false,
+   "destructive": false,
+   "input": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "dato": {
+      "description": "ÅÅÅÅ-MM-DD (standard: i dag)",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "bestill_time",
+   "title": "Bestill en time",
+   "description": "Bestiller en time for en kunde, betales i lokalet. Samme regler som bestilling på nett (bare ledige tider, minste varsel). Kunden får bekreftelse på e-post når e-post er oppgitt. Spør kunden eller brukeren før du bestiller.",
+   "scope": "timer:endre",
+   "modules": [
+    "booking"
+   ],
+   "notInHealth": false,
+   "changes": true,
+   "destructive": false,
+   "input": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "tjeneste_id": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "dato": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "klokkeslett": {
+      "type": "string",
+      "description": "TT:MM, Oslo-tid, en av tidene fra ledige_tider"
+     },
+     "behandler_id": {
+      "description": "Standard: den første ledige",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "navn": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+     },
+     "e_post": {
+      "type": "string",
+      "maxLength": 200,
+      "format": "email",
+      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+     },
+     "telefon": {
+      "type": "string",
+      "maxLength": 30
+     }
+    },
+    "required": [
+     "tjeneste_id",
+     "dato",
+     "klokkeslett",
+     "navn"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "flytt_time",
+   "title": "Flytt en time",
+   "description": "Flytter en bestilt time til en ny dato og et nytt klokkeslett (Oslo-tid), hos samme eller en annen behandler. Kunden får e-post om den nye tiden. Spør først.",
+   "scope": "timer:endre",
+   "modules": [
+    "booking"
+   ],
+   "notInHealth": false,
+   "changes": true,
+   "destructive": false,
+   "input": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "time_id": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     },
+     "dato": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "klokkeslett": {
+      "type": "string",
+      "description": "TT:MM, Oslo-tid"
+     },
+     "behandler_id": {
+      "description": "Standard: samme behandler",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     }
+    },
+    "required": [
+     "time_id",
+     "dato",
+     "klokkeslett"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "avbestill_time",
+   "title": "Avbestill en time",
+   "description": "Avbestiller en time som ikke er betalt på nett. Kunden får e-post om avbestillingen. Timer som er betalt med kort, Vipps eller gavekort, må avbestilles i admin, så pengene går riktig tilbake. Spør alltid først.",
+   "scope": "timer:endre",
+   "modules": [
+    "booking"
+   ],
+   "notInHealth": false,
+   "changes": true,
+   "destructive": true,
+   "input": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "time_id": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     }
+    },
+    "required": [
+     "time_id"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "ordrer_for_dag",
+   "title": "Ordrene en dag",
+   "description": "Ordrer betalt en dag (standard i dag), med varer, sum og status, og hvor mange ordrer som venter på å bli sendt. Uten adresser, e-post og telefon.",
+   "scope": "salg:les",
+   "modules": [
+    "shop"
+   ],
+   "notInHealth": false,
+   "changes": false,
+   "destructive": false,
+   "input": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "dato": {
+      "description": "ÅÅÅÅ-MM-DD (standard: i dag)",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "gavekort_saldo",
+   "title": "Saldo på et gavekort",
+   "description": "Saldoen på et gavekort, om det kan brukes, og når det går ut. Koden skrives som den står på kortet.",
+   "scope": "salg:les",
+   "modules": [
+    "giftCards"
+   ],
+   "notInHealth": false,
+   "changes": false,
+   "destructive": false,
+   "input": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "kode": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 40
+     }
+    },
+    "required": [
+     "kode"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "finn_kunde",
+   "title": "Finn en kunde",
+   "description": "Slår opp én kunde på e-postadresse eller mobilnummer (nøyaktig treff, ikke søk på navn): navn, kontakt, antall ordrer og timer, og om de er med i kundeklubben.",
+   "scope": "kunder:les",
+   "modules": [],
+   "notInHealth": true,
+   "changes": false,
+   "destructive": false,
+   "input": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "e_post": {
+      "type": "string",
+      "format": "email",
+      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+     },
+     "telefon": {
+      "type": "string",
+      "maxLength": 30
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ ],
+ "scopes": [
+  {
+   "id": "timer:les",
+   "area": "timer",
+   "label": "Se tjenestene, ledige tider og timene",
+   "modules": [
+    "booking"
+   ],
+   "notInHealth": false
+  },
+  {
+   "id": "timer:endre",
+   "area": "timer",
+   "label": "Bestille, flytte og avbestille timer (ikke timer som er betalt på nett)",
+   "modules": [
+    "booking"
+   ],
+   "notInHealth": false
+  },
+  {
+   "id": "salg:les",
+   "area": "salg",
+   "label": "Se ordrene og saldoen på gavekort",
+   "modules": [
+    "shop",
+    "giftCards"
+   ],
+   "notInHealth": false
+  },
+  {
+   "id": "kunder:les",
+   "area": "kunder",
+   "label": "Slå opp en kunde på e-post eller telefon",
+   "modules": [],
+   "notInHealth": true
+  }
+ ],
+ "cases": {
+  "eier ingen": {
+   "given": [
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "finn_kunde"
+   ]
+  },
+  "eier ingen helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "eier booking": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "finn_kunde"
+   ]
+  },
+  "eier booking helse": {
+   "given": [
+    "timer:les",
+    "timer:endre"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time"
+   ]
+  },
+  "eier shop": {
+   "given": [
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "finn_kunde"
+   ]
+  },
+  "eier shop helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag"
+   ]
+  },
+  "eier booking+shop": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "finn_kunde"
+   ]
+  },
+  "eier booking+shop helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag"
+   ]
+  },
+  "eier giftCards": {
+   "given": [
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "eier giftCards helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "gavekort_saldo"
+   ]
+  },
+  "eier booking+giftCards": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "eier booking+giftCards helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "gavekort_saldo"
+   ]
+  },
+  "eier shop+giftCards": {
+   "given": [
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "eier shop+giftCards helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "eier booking+shop+giftCards": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "eier booking+shop+giftCards helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "eier courses": {
+   "given": [
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "finn_kunde"
+   ]
+  },
+  "eier courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "eier booking+courses": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "finn_kunde"
+   ]
+  },
+  "eier booking+courses helse": {
+   "given": [
+    "timer:les",
+    "timer:endre"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time"
+   ]
+  },
+  "eier shop+courses": {
+   "given": [
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "finn_kunde"
+   ]
+  },
+  "eier shop+courses helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag"
+   ]
+  },
+  "eier booking+shop+courses": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "finn_kunde"
+   ]
+  },
+  "eier booking+shop+courses helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag"
+   ]
+  },
+  "eier giftCards+courses": {
+   "given": [
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "eier giftCards+courses helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "gavekort_saldo"
+   ]
+  },
+  "eier booking+giftCards+courses": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "eier booking+giftCards+courses helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "gavekort_saldo"
+   ]
+  },
+  "eier shop+giftCards+courses": {
+   "given": [
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "eier shop+giftCards+courses helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "eier booking+shop+giftCards+courses": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "eier booking+shop+giftCards+courses helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "admin ingen": {
+   "given": [
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "finn_kunde"
+   ]
+  },
+  "admin ingen helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "admin booking": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "finn_kunde"
+   ]
+  },
+  "admin booking helse": {
+   "given": [
+    "timer:les",
+    "timer:endre"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time"
+   ]
+  },
+  "admin shop": {
+   "given": [
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "finn_kunde"
+   ]
+  },
+  "admin shop helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag"
+   ]
+  },
+  "admin booking+shop": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "finn_kunde"
+   ]
+  },
+  "admin booking+shop helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag"
+   ]
+  },
+  "admin giftCards": {
+   "given": [
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "admin giftCards helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "gavekort_saldo"
+   ]
+  },
+  "admin booking+giftCards": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "admin booking+giftCards helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "gavekort_saldo"
+   ]
+  },
+  "admin shop+giftCards": {
+   "given": [
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "admin shop+giftCards helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "admin booking+shop+giftCards": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "admin booking+shop+giftCards helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "admin courses": {
+   "given": [
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "finn_kunde"
+   ]
+  },
+  "admin courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "admin booking+courses": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "finn_kunde"
+   ]
+  },
+  "admin booking+courses helse": {
+   "given": [
+    "timer:les",
+    "timer:endre"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time"
+   ]
+  },
+  "admin shop+courses": {
+   "given": [
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "finn_kunde"
+   ]
+  },
+  "admin shop+courses helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag"
+   ]
+  },
+  "admin booking+shop+courses": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "finn_kunde"
+   ]
+  },
+  "admin booking+shop+courses helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag"
+   ]
+  },
+  "admin giftCards+courses": {
+   "given": [
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "admin giftCards+courses helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "gavekort_saldo"
+   ]
+  },
+  "admin booking+giftCards+courses": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "admin booking+giftCards+courses helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "gavekort_saldo"
+   ]
+  },
+  "admin shop+giftCards+courses": {
+   "given": [
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "admin shop+giftCards+courses helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "admin booking+shop+giftCards+courses": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les",
+    "kunder:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "gavekort_saldo",
+    "finn_kunde"
+   ]
+  },
+  "admin booking+shop+giftCards+courses helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt ingen": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "ansatt ingen helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "ansatt booking": {
+   "given": [
+    "timer:les",
+    "timer:endre"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time"
+   ]
+  },
+  "ansatt booking helse": {
+   "given": [
+    "timer:les",
+    "timer:endre"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time"
+   ]
+  },
+  "ansatt shop": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag"
+   ]
+  },
+  "ansatt shop helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag"
+   ]
+  },
+  "ansatt booking+shop": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag"
+   ]
+  },
+  "ansatt booking+shop helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag"
+   ]
+  },
+  "ansatt giftCards": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt giftCards helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt booking+giftCards": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt booking+giftCards helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt shop+giftCards": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt shop+giftCards helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt booking+shop+giftCards": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt booking+shop+giftCards helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "ansatt courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "ansatt booking+courses": {
+   "given": [
+    "timer:les",
+    "timer:endre"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time"
+   ]
+  },
+  "ansatt booking+courses helse": {
+   "given": [
+    "timer:les",
+    "timer:endre"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time"
+   ]
+  },
+  "ansatt shop+courses": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag"
+   ]
+  },
+  "ansatt shop+courses helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag"
+   ]
+  },
+  "ansatt booking+shop+courses": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag"
+   ]
+  },
+  "ansatt booking+shop+courses helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag"
+   ]
+  },
+  "ansatt giftCards+courses": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt giftCards+courses helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt booking+giftCards+courses": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt booking+giftCards+courses helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt shop+giftCards+courses": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt shop+giftCards+courses helse": {
+   "given": [
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt booking+shop+giftCards+courses": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "ansatt booking+shop+giftCards+courses helse": {
+   "given": [
+    "timer:les",
+    "timer:endre",
+    "salg:les"
+   ],
+   "tools": [
+    "bedriften",
+    "tjenester",
+    "ledige_tider",
+    "timer_for_dag",
+    "bestill_time",
+    "flytt_time",
+    "avbestill_time",
+    "ordrer_for_dag",
+    "gavekort_saldo"
+   ]
+  },
+  "nettside ingen": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside ingen helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside shop": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside shop helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+shop": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+shop helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside giftCards": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside giftCards helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+giftCards": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+giftCards helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside shop+giftCards": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside shop+giftCards helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+shop+giftCards": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+shop+giftCards helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside shop+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside shop+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+shop+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+shop+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside giftCards+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside giftCards+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+giftCards+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+giftCards+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside shop+giftCards+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside shop+giftCards+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+shop+giftCards+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "nettside booking+shop+giftCards+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap ingen": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap ingen helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap shop": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap shop helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+shop": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+shop helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap giftCards": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap giftCards helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+giftCards": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+giftCards helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap shop+giftCards": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap shop+giftCards helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+shop+giftCards": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+shop+giftCards helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap shop+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap shop+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+shop+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+shop+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap giftCards+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap giftCards+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+giftCards+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+giftCards+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap shop+giftCards+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap shop+giftCards+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+shop+giftCards+courses": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  },
+  "regnskap booking+shop+giftCards+courses helse": {
+   "given": [],
+   "tools": [
+    "bedriften"
+   ]
+  }
+ }
+}

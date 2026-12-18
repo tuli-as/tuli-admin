@@ -1,0 +1,900 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Endless horizontal scroll: each copy of the list moves its own width.
+   Pauses on hover and stays still for users who prefer reduced motion. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 35s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-fraunces);
+  --font-serif: var(--font-cormorant);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.98 0.005 85);
+  --foreground: oklch(0.20 0.015 75);
+  --card: oklch(0.99 0.003 85);
+  --card-foreground: oklch(0.20 0.015 75);
+  --popover: oklch(0.99 0.003 85);
+  --popover-foreground: oklch(0.20 0.015 75);
+  --primary: oklch(0.38 0.035 80);
+  --primary-foreground: oklch(0.97 0.008 85);
+  --footer: oklch(0.36 0.035 78);
+  --footer-foreground: oklch(0.96 0.01 85);
+  --secondary: oklch(0.94 0.01 80);
+  --secondary-foreground: oklch(0.25 0.02 75);
+  --muted: oklch(0.94 0.008 80);
+  --muted-foreground: oklch(0.52 0.02 75);
+  --accent: oklch(0.55 0.05 85);
+  --accent-foreground: oklch(0.97 0.008 85);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.90 0.01 80);
+  --input: oklch(0.90 0.01 80);
+  --ring: oklch(0.50 0.04 80);
+  --success: oklch(0.55 0.15 145);
+  --warning: oklch(0.85 0.15 85);
+  --info: oklch(0.55 0.12 250);
+  --chart-1: oklch(0.55 0.05 85);
+  --chart-2: oklch(0.50 0.04 60);
+  --chart-3: oklch(0.45 0.03 40);
+  --chart-4: oklch(0.65 0.06 90);
+  --chart-5: oklch(0.60 0.05 70);
+  --sidebar: oklch(0.97 0.005 85);
+  --sidebar-foreground: oklch(0.20 0.015 75);
+  --sidebar-primary: oklch(0.38 0.035 80);
+  --sidebar-primary-foreground: oklch(0.97 0.008 85);
+  --sidebar-accent: oklch(0.94 0.01 80);
+  --sidebar-accent-foreground: oklch(0.25 0.02 75);
+  --sidebar-border: oklch(0.90 0.01 80);
+  --sidebar-ring: oklch(0.50 0.04 80);
+}
+
+.dark {
+  --background: oklch(0.17 0.012 75);
+  --foreground: oklch(0.95 0.008 85);
+  --card: oklch(0.21 0.015 75);
+  --card-foreground: oklch(0.95 0.008 85);
+  --popover: oklch(0.21 0.015 75);
+  --popover-foreground: oklch(0.95 0.008 85);
+  --primary: oklch(0.78 0.04 85);
+  --primary-foreground: oklch(0.17 0.012 75);
+  --footer: oklch(0.25 0.025 75);
+  --footer-foreground: oklch(0.94 0.01 85);
+  --secondary: oklch(0.26 0.015 75);
+  --secondary-foreground: oklch(0.95 0.008 85);
+  --muted: oklch(0.26 0.015 75);
+  --muted-foreground: oklch(0.68 0.02 80);
+  --accent: oklch(0.55 0.05 85);
+  --accent-foreground: oklch(0.95 0.008 85);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.55 0.04 80);
+  --success: oklch(0.65 0.18 145);
+  --warning: oklch(0.88 0.14 85);
+  --info: oklch(0.65 0.14 250);
+  --chart-1: oklch(0.65 0.06 85);
+  --chart-2: oklch(0.60 0.05 60);
+  --chart-3: oklch(0.55 0.04 40);
+  --chart-4: oklch(0.70 0.06 90);
+  --chart-5: oklch(0.65 0.05 70);
+  --sidebar: oklch(0.21 0.015 75);
+  --sidebar-foreground: oklch(0.95 0.008 85);
+  --sidebar-primary: oklch(0.78 0.04 85);
+  --sidebar-primary-foreground: oklch(0.17 0.012 75);
+  --sidebar-accent: oklch(0.26 0.015 75);
+  --sidebar-accent-foreground: oklch(0.95 0.008 85);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.55 0.04 80);
+}
+
+/* Tuli's own look: the admin for every business (src/app/admin/layout.tsx) and the sign-up at
+   app.tuli.no (src/app/start). Paper, ink and green, as on tuli.no; Instrument Sans everywhere (the
+   business's own fonts and colours are for its public pages only). The font names the shared classes
+   use (font-sans, font-serif, headings) are pointed at Instrument Sans here, so the body must not also
+   carry fontVariables. */
+.tuli {
+  --font-dm-sans: var(--font-instrument-sans);
+  --font-cormorant: var(--font-instrument-sans);
+  --font-fraunces: var(--font-instrument-sans);
+  --radius: 0.625rem;
+  --background: #f6f4ee;
+  --foreground: #282118;
+  --card: #fffefa;
+  --card-foreground: #282118;
+  --popover: #fffefa;
+  --popover-foreground: #282118;
+  --primary: #287351;
+  --primary-foreground: #fffefa;
+  --secondary: #efece4;
+  --secondary-foreground: #282118;
+  --muted: #efece4;
+  --muted-foreground: #655e54;
+  --accent: #e4ecde;
+  --accent-foreground: #245e43;
+  --destructive: #a63a2b;
+  --border: #e8e3d9;
+  --input: #dcd6ca;
+  --ring: #287351;
+  --success: #287351;
+  --warning: #b88a2e;
+  --info: #3f5d78;
+  --chart-1: #287351;
+  --chart-2: #8fae7f;
+  --chart-3: #c2a46f;
+  --chart-4: #6f8fa8;
+  --chart-5: #b07a62;
+  --sidebar: #faf8f2;
+  --sidebar-foreground: #282118;
+  --sidebar-primary: #287351;
+  --sidebar-primary-foreground: #fffefa;
+  --sidebar-accent: #e4ecde;
+  --sidebar-accent-foreground: #245e43;
+  --sidebar-border: #e8e3d9;
+  --sidebar-ring: #287351;
+  font-feature-settings: "ss01";
+}
+.tuli :is(h1, h2, h3, .font-serif) {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.tuli h1 {
+  letter-spacing: -0.045em;
+}
+
+/* The frame around the admin (src/app/admin/(beskyttet)/layout.tsx, AdminNav.tsx): dark green behind
+   the menu, the page on a sheet of paper beside it, and the chosen page as a paper pill that runs into
+   the sheet with inward curves above and below (Ryan 2026-11-21). */
+/* One screen of green light behind the menu and around the sheet (the frame does not scroll on wide
+   screens; on phones the page scrolls and the light stays at the top). */
+.admin-ramme {
+  background: #0b1f17 radial-gradient(120% 70% at 20% 0%, #2a7352 0%, #1f5a40 30%, #123527 65%, #0b1f17 100%) no-repeat;
+  background-size: 100% 100vh;
+}
+/* The height of the bar at the bottom on phones and tablets (MobileTabs in AdminNav.tsx), with the home
+   indicator; 0 on wide screens, where there is no bar. What sticks to the bottom stands above it. */
+/* The page sheet in the admin is a soft sage paper, a shade of the green around it (Ryan 2026-11-28),
+   so the white glass cards stand out; the chosen page in the menu follows it (var(--background)) */
+.admin-ramme {
+  --background: #f1f4ee;
+}
+.admin-ramme {
+  /* The floating menu pill: its height, the gap under it and a little air above */
+  --admin-faner: calc(3.5rem + 0.5rem + max(0.75rem, env(safe-area-inset-bottom, 0px)));
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 1024px) {
+  .admin-ramme {
+    --admin-faner: 0px;
+  }
+}
+/* Phones and tablets: the header that stays at the top (Ryan 2026-11-30) keeps the page sheet's round
+   top corners under it, so the sheet looks framed also when the page scrolls (Ryan 2026-12-01). The
+   header reaches one corner further down, over the top of the sheet (a negative margin), and that strip
+   is see-through but for the two corners, in the header's own green; touches go through it. */
+@media (max-width: 1023px) {
+  .ramme-hjorner {
+    --hjorne: 22px;
+    padding-bottom: calc(0.75rem + var(--hjorne));
+    margin-bottom: calc(-1 * var(--hjorne));
+    pointer-events: none;
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--hjorne)) no-repeat,
+      radial-gradient(circle at 100% 100%, transparent calc(var(--hjorne) - 0.5px), #000 var(--hjorne)) left bottom / var(--hjorne) var(--hjorne) no-repeat,
+      radial-gradient(circle at 0 100%, transparent calc(var(--hjorne) - 0.5px), #000 var(--hjorne)) right bottom / var(--hjorne) var(--hjorne) no-repeat;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--hjorne)) no-repeat,
+      radial-gradient(circle at 100% 100%, transparent calc(var(--hjorne) - 0.5px), #000 var(--hjorne)) left bottom / var(--hjorne) var(--hjorne) no-repeat,
+      radial-gradient(circle at 0 100%, transparent calc(var(--hjorne) - 0.5px), #000 var(--hjorne)) right bottom / var(--hjorne) var(--hjorne) no-repeat;
+  }
+  .ramme-hjorner > * {
+    pointer-events: auto;
+  }
+}
+/* Phones and tablets: the page scrolls the whole window, and the window's scrollbar (a white track in
+   desktop browsers) stood out against the green and the paper. Hidden there, as on a phone (Ryan 2026-11-28). */
+@media (max-width: 1023px) {
+  html:has(.admin-ramme) {
+    scrollbar-width: none;
+  }
+  html:has(.admin-ramme)::-webkit-scrollbar {
+    display: none;
+  }
+}
+/* iOS zooms in on a field with text smaller than 16 px; on phones and tablets the fields are 16 px */
+@media (max-width: 1023px) {
+  .tuli :is(input, select, textarea) {
+    font-size: 16px;
+  }
+}
+
+/* A new page fades in */
+.admin-side-inn {
+  animation: admin-side-inn 0.22s ease-out;
+}
+@keyframes admin-side-inn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-side-inn {
+    animation: none;
+  }
+}
+
+/* The line along the top of the sheet while the next page loads (AdminRail.tsx). It waits a moment
+   before it shows, so a page that comes at once shows no line. */
+.admin-fremdrift {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 30;
+  height: 2px;
+  background: var(--primary);
+  transform-origin: left;
+  animation: admin-fremdrift 4s cubic-bezier(0.1, 0.6, 0.2, 1) 0.12s both;
+}
+@keyframes admin-fremdrift {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.92);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-fremdrift {
+    animation: none;
+    transform: scaleX(0.5);
+  }
+}
+
+/* The page sheet's scrollbar: thin, without a track, so the sheet keeps its round corners */
+.admin-ark {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(40 33 24 / 0.22) transparent;
+}
+/* Clear liquid glass on the green (the header, the menu buttons, the profile), as on tuli.no (Ryan 2026-11-27):
+   a light top edge, a soft sheen at the top left and a blurred backdrop. Only background-image is set, so
+   hover:bg-white/15 in the components still works. */
+.admin-glass {
+  background-color: rgb(255 255 255 / 0.06);
+  background-image:
+    radial-gradient(120% 140% at 18% -30%, rgb(255 255 255 / 0.3), transparent 55%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04));
+  border: 1px solid transparent;
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.45),
+    inset 0 -1px 0.5px rgb(255 255 255 / 0.1),
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    0 8px 22px -12px rgb(0 0 0 / 0.45);
+}
+
+/* The buttons on Tuli's own pages (admin, drift, sign-in and start; <html class="tuli">) are liquid glass
+   (Ryan 2026-11-27): the shadcn buttons (data-slot="button") and buttons and links with bg-primary. The
+   businesses' sites have no .tuli, and the preview in the editor is its own iframe, so they keep their own
+   buttons. The colour is in the background image (--glass-topp/--glass-bunn); ghost and link buttons have
+   no glass. The standard button is blue (Ryan 2026-11-29); green is for what fits green, see «Knappene». */
+.tuli :is([data-slot="button"]:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"], [data-variant="destructive"]), :is(a, button)[class~="bg-primary"]) {
+  --glass-topp: rgb(72 128 196 / 0.97);
+  --glass-bunn: rgb(40 88 150 / 0.97);
+  --glass-kant: rgb(255 255 255 / 0.22);
+  --glass-lys: rgb(255 255 255 / 0.5);
+  background-image:
+    radial-gradient(120% 140% at 18% -30%, var(--glass-lys), transparent 55%),
+    linear-gradient(180deg, var(--glass-topp), var(--glass-bunn));
+  border-color: transparent;
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.6),
+    inset 0 -1px 0.5px rgb(255 255 255 / 0.15),
+    inset 0 0 0 1px var(--glass-kant),
+    0 8px 22px -12px var(--glass-skygge, rgb(20 40 90 / 0.4)),
+    0 2px 5px -2px rgb(20 40 30 / 0.12);
+  transition: filter 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+/* Green where green fits, and the switches that are on: same weight as the rule above, and after it */
+.tuli :is(.knapp-gronn, [data-slot="button"][data-variant="green"], [role="switch"][class~="bg-primary"]) {
+  --glass-topp: rgb(58 140 100 / 0.97);
+  --glass-bunn: rgb(31 98 67 / 0.97);
+  --glass-skygge: rgb(20 40 30 / 0.4);
+  color: #fffefa;
+}
+.tuli :is([data-slot="button"]:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"], [data-variant="destructive"]), :is(a, button)[class~="bg-primary"]):hover {
+  filter: brightness(1.05);
+}
+.tuli :is([data-slot="button"]:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"], [data-variant="destructive"]), :is(a, button)[class~="bg-primary"]):active {
+  transform: translateY(0.5px);
+  filter: brightness(0.98);
+}
+/* Capsules, as liquid glass is on Apple's platforms (icon buttons become circles) */
+.tuli [data-slot="button"] {
+  border-radius: 9999px;
+}
+/* White glass for the light buttons on the paper, with a faint dark edge so they show */
+.tuli [data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]) {
+  --glass-topp: rgb(255 255 255 / 0.92);
+  --glass-bunn: rgb(255 255 255 / 0.66);
+  --glass-kant: rgb(40 33 24 / 0.1);
+  --glass-lys: rgb(255 255 255 / 0.8);
+}
+.tuli [data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]):hover {
+  filter: none;
+  --glass-bunn: rgb(255 255 255 / 0.9);
+}
+/* Red glass for buttons that delete or cancel */
+.tuli [data-slot="button"][data-variant="destructive"] {
+  --glass-topp: rgb(176 72 56 / 0.96);
+  --glass-bunn: rgb(147 54 40 / 0.97);
+}
+/* Knappene (Ryan 2026-11-28, blue as the standard 2026-11-29): five colours, each for its own kind of
+   action, in the same glass. Not green everywhere: the frame is green, so the buttons vary.
+   - Blå (default): the everyday button: lagre, opprett, rediger, åpne, koble til, last ned, and the chosen
+     tab or filter (bg-primary on a link or button is blue glass).
+   - Grønn (green): what is done or comes in: fullfør salget, marker som sendt, klar til henting, signer,
+     and switches that are on.
+   - Gul (yellow, the signature #FFEC9E): what takes the business forward: gå live, publiser, neste steg.
+   - Oransje (orange): what needs doing soon: ordrer til sending, lavt lager, tilbud fra ventelisten.
+   - Rød (destructive): delete, cancel, give the money back, logg ut.
+   On a link: className="knapp knapp-gul" (or -gronn, -bla, -oransje, -rod), or buttonVariants({ variant }). */
+.tuli :is([data-slot="button"]:is([data-variant="yellow"], [data-variant="blue"], [data-variant="orange"], [data-variant="green"]), .knapp) {
+  --glass-kant: rgb(255 255 255 / 0.22);
+  --glass-lys: rgb(255 255 255 / 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  background-image:
+    radial-gradient(120% 140% at 18% -30%, var(--glass-lys), transparent 55%),
+    linear-gradient(180deg, var(--glass-topp), var(--glass-bunn));
+  border-color: transparent;
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.6),
+    inset 0 -1px 0.5px rgb(255 255 255 / 0.15),
+    inset 0 0 0 1px var(--glass-kant),
+    0 8px 22px -12px var(--glass-skygge, rgb(20 40 30 / 0.4)),
+    0 2px 5px -2px rgb(20 40 30 / 0.12);
+  transition: filter 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+/* A link made a button with the classes alone gets the size of the default button */
+.tuli :is(a, button).knapp:not([data-slot="button"]) {
+  min-height: 2.25rem;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.tuli :is([data-slot="button"]:is([data-variant="yellow"], [data-variant="blue"], [data-variant="orange"], [data-variant="green"]), .knapp):hover {
+  filter: brightness(1.05);
+}
+.tuli :is([data-slot="button"]:is([data-variant="yellow"], [data-variant="blue"], [data-variant="orange"], [data-variant="green"]), .knapp):active {
+  transform: translateY(0.5px);
+  filter: brightness(0.98);
+}
+.tuli .knapp-gul {
+  --glass-topp: rgb(255 243 186 / 0.98);
+  --glass-bunn: rgb(255 226 120 / 0.98);
+  --glass-kant: rgb(120 95 0 / 0.16);
+  --glass-lys: rgb(255 255 255 / 0.75);
+  --glass-skygge: rgb(120 95 0 / 0.35);
+  color: #3d3200;
+}
+.tuli .knapp-bla {
+  --glass-topp: rgb(72 128 196 / 0.97);
+  --glass-bunn: rgb(40 88 150 / 0.97);
+  --glass-skygge: rgb(20 40 90 / 0.4);
+  color: #fff;
+}
+.tuli .knapp-oransje {
+  --glass-topp: rgb(240 144 64 / 0.97);
+  --glass-bunn: rgb(204 104 28 / 0.97);
+  --glass-skygge: rgb(110 50 0 / 0.4);
+  color: #fff;
+}
+.tuli .knapp-rod {
+  --glass-topp: rgb(176 72 56 / 0.96);
+  --glass-bunn: rgb(147 54 40 / 0.97);
+  --glass-skygge: rgb(90 20 10 / 0.4);
+  color: #fff;
+}
+/* Lenkene (Ryan 2026-11-29): text links are blue, as the standard button, on Tuli's own pages. Every link
+   or button marked text-primary (and Button variant="link") is blue, and hover:text-primary turns blue.
+   Labels and icons with text-primary that are not links keep the green. */
+.tuli {
+  --lenke: #2f62a3;
+}
+.tuli :is(a, button):is([class~="text-primary"], [data-variant="link"]),
+.tuli :is(a, button)[class~="hover:text-primary"]:hover {
+  color: var(--lenke);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tuli [data-slot="button"],
+  .tuli .knapp {
+    transition: none;
+  }
+}
+
+/* The cards on Hjem (Ryan 2026-11-28): they open their page, so they lift a little under the pointer */
+.hjem-kort {
+  transition: transform 0.2s cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 0.2s, border-color 0.2s;
+}
+:is(a.hjem-kort, .hjem-kort:has(> a:only-child)):hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 0 0 1px rgb(40 115 81 / 0.1),
+    0 18px 36px -20px rgb(20 40 30 / 0.45),
+    0 2px 6px -3px rgb(20 40 30 / 0.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hjem-kort {
+    transition: none;
+  }
+  :is(a.hjem-kort):hover {
+    transform: none;
+  }
+}
+
+/* Liquid glass on Hjem (Ryan 2026-11-28): the cards are frosted glass with a bright top edge, as the
+   buttons. .glass-rad is the smaller glass inside a card (rows, the arrows). */
+.glass-kort {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.52));
+  border: 1px solid rgb(255 255 255 / 0.75);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 0 0 1px rgb(40 33 24 / 0.035),
+    0 12px 32px -20px rgb(20 40 30 / 0.4),
+    0 1px 2px rgb(20 40 30 / 0.05);
+}
+.glass-rad,
+.glass-pille {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.62));
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 1),
+    inset 0 0 0 1px rgb(40 33 24 / 0.04),
+    0 4px 12px -8px rgb(20 40 30 / 0.3);
+}
+.glass-rad {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+a.glass-rad:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 1),
+    inset 0 0 0 1px rgb(40 115 81 / 0.12),
+    0 8px 18px -10px rgb(20 40 30 / 0.35);
+}
+
+/* The menu on phones and tablets (MobileTabs in AdminNav.tsx): a floating pill of clear liquid glass, as
+   in iOS (Ryan 2026-11-28). Mostly see-through and blurred, with bright edges where the light catches it;
+   the chosen page is a lens of glass that grows a little while a finger holds it. */
+.meny-pille {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.16) 60%, rgb(255 255 255 / 0.24));
+  border: 1px solid rgb(255 255 255 / 0.45);
+  -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(1.06);
+  backdrop-filter: blur(12px) saturate(190%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.85),
+    inset 0 -1px 0.5px rgb(255 255 255 / 0.35),
+    inset 1px 0 0.5px rgb(255 255 255 / 0.25),
+    inset -1px 0 0.5px rgb(255 255 255 / 0.25),
+    0 14px 34px -14px rgb(20 40 30 / 0.38),
+    0 2px 8px -4px rgb(20 40 30 / 0.16);
+}
+/* Open with the other pages: a little more frost, so they read well over the page */
+.meny-pille {
+  transition: background-color 0.3s;
+}
+.meny-pille[data-apen] {
+  background-color: rgb(250 251 248 / 0.62);
+}
+.meny-linse {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(228 236 222 / 0.45));
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.95),
+    inset 0 -1px 1px rgb(40 115 81 / 0.1),
+    inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    0 3px 10px -5px rgb(20 40 30 / 0.3);
+  transform-origin: center;
+}
+.meny-linse[data-trykk] {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.18));
+  -webkit-backdrop-filter: blur(2px) saturate(220%) brightness(1.08);
+  backdrop-filter: blur(2px) saturate(220%) brightness(1.08);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 1),
+    inset 0 -1px 1px rgb(255 255 255 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    0 8px 22px -8px rgb(20 40 30 / 0.4);
+}
+.meny-ikon {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.3));
+  color: rgb(40 33 24 / 0.75);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.9),
+    inset 0 0 0 1px rgb(255 255 255 / 0.4),
+    0 4px 12px -8px rgb(20 40 30 / 0.35);
+}
+.meny-ikon-valgt {
+  background: linear-gradient(180deg, rgb(228 236 222 / 0.95), rgb(208 225 200 / 0.8));
+}
+
+/* The lighter green of the progress bars (Kom i gang, Ryan 2026-11-28) */
+.fremdrift-gronn {
+  background: linear-gradient(90deg, #5cbf8a, #44a774);
+}
+.admin-meny-valgt::before,
+.admin-meny-valgt::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+.admin-meny-valgt::before {
+  top: -18px;
+  background: radial-gradient(circle at 0 0, transparent 17.5px, var(--background) 18px);
+}
+.admin-meny-valgt::after {
+  bottom: -18px;
+  background: radial-gradient(circle at 0 100%, transparent 17.5px, var(--background) 18px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-fraunces), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+/* Article text (/blogg and the editor in the admin) */
+@layer components {
+  .article-body {
+    @apply text-[17px] leading-[1.75] text-foreground/85;
+  }
+  .article-body > * + * {
+    @apply mt-5;
+  }
+  .article-body h2 {
+    @apply mt-12 font-serif text-3xl leading-tight text-foreground;
+  }
+  .article-body h3 {
+    @apply mt-8 text-lg font-semibold text-foreground;
+  }
+  .article-body h4 {
+    @apply mt-6 font-semibold text-foreground;
+  }
+  .article-body h2 + *,
+  .article-body h3 + *,
+  .article-body h4 + * {
+    @apply mt-3;
+  }
+  .article-body ul {
+    @apply list-disc space-y-1.5 pl-6;
+  }
+  .article-body ol {
+    @apply list-decimal space-y-1.5 pl-6;
+  }
+  .article-body li::marker {
+    @apply text-primary/60;
+  }
+  .article-body a {
+    @apply text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary;
+  }
+  .article-body strong {
+    @apply font-semibold text-foreground;
+  }
+  .article-body blockquote {
+    @apply border-l-2 border-primary/40 pl-5 font-serif text-xl italic text-foreground;
+  }
+  .article-body img {
+    @apply rounded-2xl;
+  }
+  .article-body hr {
+    @apply my-10 border-border;
+  }
+}
+
+/* Big numbers in the admin (dashboard, statistics, reports): the sans in semibold with lining,
+   equal-width digits, which read better than the serif's old-style figures */
+@utility stat-number {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+/* Colours with a meaning, for the admin (Tuli's look): ok (paid, done, on), danger (failed, cancelled,
+   delete), warn (waiting, needs attention) and info. -soft is the background, -line the border. */
+@theme {
+  --color-ok: #245e43;
+  --color-ok-soft: #edf3e8;
+  --color-ok-line: #c6d8c0;
+  --color-danger: #933628;
+  --color-danger-soft: #f8ece8;
+  --color-danger-line: #e8c7bf;
+  --color-warn: #7a5714;
+  --color-warn-soft: #fbf4e3;
+  --color-warn-line: #e7d4a6;
+  --color-info-soft: #edf2f6;
+  --color-info-line: #c9d6e2;
+}
+
+/* The accent word in Tuli's headings: Instrument Serif in italics, in green */
+@utility accent-word {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--primary);
+}
+
+/* The standard template's look, chosen by the owner (Admin → Nettside → Rediger → Stil, Ryan 2026-11-22).
+   Set as data-* on <body> by src/app/sites/[tenant]/layout.tsx; no attribute = the template as before.
+   Buttons are the shadcn buttons (data-slot="button") and the ones marked .knapp; cards are marked .kort. */
+body[data-knapper="rund"] :is([data-slot="button"], .knapp) {
+  border-radius: 9999px;
+}
+body[data-knapper="myk"] :is([data-slot="button"], .knapp) {
+  border-radius: 0.625rem;
+}
+body[data-knapper="firkantet"] :is([data-slot="button"], .knapp) {
+  border-radius: 0;
+}
+/* A button's own shape, chosen when it is clicked (ButtonLook, src/lib/tenant/looks.ts): wins over the above */
+:root :is([data-slot="button"], .knapp)[data-form="rund"] {
+  border-radius: 9999px;
+}
+:root :is([data-slot="button"], .knapp)[data-form="myk"] {
+  border-radius: 0.625rem;
+}
+:root :is([data-slot="button"], .knapp)[data-form="firkantet"] {
+  border-radius: 0;
+}
+body[data-kort="rund"] .kort {
+  border-radius: 1.5rem;
+}
+body[data-kort="myk"] .kort {
+  border-radius: 1rem;
+}
+body[data-kort="firkantet"] .kort {
+  border-radius: 0;
+}
+/* The words on buttons in capitals, spaced out (SiteDesign.buttonText, a customer's, Ryan 2026-11-26); also a card's
+   «Les mer» */
+body[data-knappetekst="store"] [data-slot="button"] {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+body[data-knappetekst="store"] .kort-lenke {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+/* A product's sticker over the corner of its picture (Sticker.tsx, ShopLook.colours, Ryan 2026-11-26) */
+.klistremerke {
+  position: absolute;
+  z-index: 1;
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 56% 44% 52% 48% / 48% 56% 44% 52%;
+  background: var(--k-bg);
+  color: var(--k-ink);
+  font-family: var(--font-hand), "Gochi Hand", "Marker Felt", cursive;
+  text-transform: uppercase;
+  line-height: 1.05;
+  box-shadow: 0 10px 30px rgb(31 20 16 / 0.18);
+  transform: rotate(-9deg);
+  pointer-events: none;
+}
+.klistremerke span {
+  display: block;
+}
+/* A section with its own address (SiteBlock.anchor) stops under the header when linked to */
+[data-edit][id] {
+  scroll-margin-top: 6rem;
+}
+/* Bodoni headings and Figtree text (SiteDesign.font and .text, a customer's, Ryan 2026-11-26) */
+body[data-skrift="bodoni"] :is(.font-serif, h1, h2, h3) {
+  font-family: var(--font-bodoni), "Libre Bodoni", "Bodoni 72", Didot, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+body[data-brodtekst="figtree"] {
+  font-family: var(--font-figtree), "Figtree", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+/* The small texts over the headings in the owner's colour (SiteDesign.accent); .over in Blocks.tsx */
+body[style*="--aksent"] .over {
+  color: var(--aksent);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+/* On a dark or coloured section, in its own text colour */
+body[style*="--aksent"] [data-header-dark] .over {
+  color: inherit;
+  opacity: 0.85;
+}
+/* Produktutstilling (ProductShowcase.tsx, a customer's «Sortene», Ryan 2026-11-26): one scene that
+   stays while the track scrolls; no overflow, transform or filter on the track */
+.utstilling-spor { position: relative; height: calc(100dvh + var(--steg) * 85svh); }
+.utstilling-scene { position: sticky; top: 0; height: 100dvh; overflow: hidden; }
+.utstilling-rute { position: relative; height: 100%; padding-top: 4rem; padding-bottom: 2.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: clamp(40px, 6vw, 96px); }
+.utstilling-tekster { position: relative; min-height: 380px; }
+.utstilling-tekst { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; max-width: 34ch; pointer-events: none; }
+.utstilling-tekst.is-on { pointer-events: auto; }
+.utstilling-tekst h3 { font-size: clamp(38px, 4.6vw, 66px); line-height: 1; }
+.utstilling-fakta { display: grid; grid-template-columns: 108px minmax(0, 1fr); row-gap: 10px; column-gap: 20px; font-size: 17px; max-width: 46ch; }
+.utstilling-fakta dt { opacity: 0.74; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding-top: 4px; }
+.utstilling-fakta dd { margin: 0; }
+.utstilling-knapp { display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
+.utstilling-bilde { position: relative; width: min(100%, 72dvh, 640px); justify-self: center; }
+.utstilling-glass { position: relative; aspect-ratio: 1 / 1; width: 100%; border-radius: 1.75rem; overflow: hidden; }
+.utstilling-merke { top: -18px; right: -22px; width: clamp(118px, 11vw, 158px); font-size: clamp(19px, 1.7vw, 25px); }
+.utstilling-prikker { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 2; }
+.utstilling-prikker i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in oklab, currentColor 22%, transparent); transition: transform 0.3s, background-color 0.3s; }
+.utstilling-prikker i.is-on { background: currentColor; transform: scale(1.5); }
+.utstilling-scene.is-on .utstilling-tekst, .utstilling-scene.is-on .utstilling-glass > div { will-change: opacity, transform; }
+@media (max-width: 980px) {
+  .utstilling-spor { height: calc(100dvh + var(--steg) * 70svh); }
+  .utstilling-rute { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; row-gap: 24px; padding-top: 5rem; }
+  .utstilling-bilde { order: 1; width: min(100%, 40svh); }
+  .utstilling-merke { width: 96px; top: -12px; right: -14px; font-size: 17px; }
+  /* From the top of its row: the texts lie over each other, so it has no height of its own to centre */
+  .utstilling-tekster { order: 2; min-height: 0; align-self: stretch; }
+  .utstilling-tekst { justify-content: flex-start; gap: 12px; max-width: none; }
+  .utstilling-tekst h3 { font-size: clamp(32px, 9vw, 42px); }
+  .utstilling-fakta { grid-template-columns: 92px minmax(0, 1fr); font-size: 15px; row-gap: 6px; }
+  .utstilling-knapp { min-height: 52px; width: 100%; justify-content: center; }
+}
+/* A picture with a round top, and a second one over its corner (SiteBlock.imageShape «bue», .image2) */
+:root .kort.bilde-bue { border-radius: 300px 300px 1.75rem 1.75rem; }
+@media (max-width: 980px) { :root .kort.bilde-bue { border-radius: 240px 240px 1.25rem 1.25rem; } }
+/* A wavy edge (SiteContent.hero.edge, SiteBlock.edge; Wave in Blocks.tsx) */
+.bolge {
+  display: block;
+  width: 100%;
+  height: clamp(26px, 3.4vw, 50px);
+  pointer-events: none;
+}
+body[data-skrift="moderne"] :is(.font-serif, h1, h2, h3) {
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+/* Backgrounds the owner picks for sections, the hero, the header and the footer (surfaceLook in
+   src/lib/tenant/site-design.ts). The surface sets the colours again for what is on it; cards keep the
+   page's own, and a section's own light background gives way to the surface. */
+body {
+  --page-foreground: var(--foreground);
+  --page-muted: var(--muted-foreground);
+  --page-border: var(--border);
+}
+.flate .kort {
+  --foreground: var(--page-foreground);
+  --muted-foreground: var(--page-muted);
+  --border: var(--page-border);
+  color: var(--card-foreground);
+}
+.flate .seksjon-bg {
+  background: transparent;
+}
+
+/*
+ * A text's own look from the text toolbar in the website builder (Ryan 2026-11-22; TextLook in
+ * src/lib/tenant/types.ts, lookAttrs in rich-text.ts). Outside the layers, and :root first, so it wins
+ * over the template's classes and the site's heading font (body[data-skrift]).
+ */
+/* A line before a small text (TextLook.line), in its own colour */
+:root [data-strek] { display: flex; align-items: center; gap: 16px; }
+:root [data-strek]::before { content: ""; width: 38px; height: 1px; background: currentColor; flex: none; }
+:root [data-tekst][data-font="klassisk"] { font-family: var(--font-cormorant), Georgia, serif; letter-spacing: normal; }
+:root [data-tekst][data-font="moderne"] { font-family: var(--font-dm-sans), system-ui, sans-serif; letter-spacing: -0.02em; }
+:root [data-tekst][data-font="elegant"] { font-family: var(--font-fraunces), Georgia, serif; letter-spacing: -0.01em; }
+:root [data-tekst][data-juster="venstre"] { text-align: left; margin-right: auto; }
+:root [data-tekst][data-juster="midten"] { text-align: center; margin-inline: auto; }
+:root [data-tekst][data-juster="hoyre"] { text-align: right; margin-left: auto; }
+/* Headings and the rest have their own steps */
+:root :is(h1, h2, h3)[data-tekst][data-str="s"] { font-size: clamp(1.5rem, 2.5vw, 1.875rem); }
+:root :is(h1, h2, h3)[data-tekst][data-str="m"] { font-size: clamp(1.875rem, 4vw, 2.75rem); }
+:root :is(h1, h2, h3)[data-tekst][data-str="l"] { font-size: clamp(2.25rem, 5.5vw, 4rem); }
+:root :is(h1, h2, h3)[data-tekst][data-str="xl"] { font-size: clamp(2.75rem, 8vw, 6rem); line-height: 1.02; }
+:root :not(h1, h2, h3)[data-tekst][data-str="s"] { font-size: 0.875rem; }
+:root :not(h1, h2, h3)[data-tekst][data-str="m"] { font-size: 1rem; }
+:root :not(h1, h2, h3)[data-tekst][data-str="l"] { font-size: 1.25rem; }
+:root :not(h1, h2, h3)[data-tekst][data-str="xl"] { font-size: 1.625rem; line-height: 1.4; }

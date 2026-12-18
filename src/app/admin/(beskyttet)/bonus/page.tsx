@@ -1,0 +1,4 @@
+// Siden ligger i kundeklubb-pluginen (src/plugins/club/pages/admin/page.tsx, docs/plugins.md fase 4). Next.js trenger filen her,
+// og innstillingene må stå i den.
+export { default, metadata } from "@/plugins/club/pages/admin/page";
+export const dynamic = "force-dynamic";

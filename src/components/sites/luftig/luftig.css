@@ -1,0 +1,236 @@
+/* Oppsettet «Luftig» i standardmalen (SiteDesign.layout, Stil → Oppsett): bred side, store overskrifter,
+   gjennomsiktig header, meny over hele skjermen på mobil, egen footer og samtykkeboks. Laget av en kundes
+   gamle side (Ryan 2026-11-28), og et valg for alle siden 2026-12-12. Fargene kommer fra innstillingene til
+   bedriften (look.ts setter --lu-*); her står bare oppsettet. */
+.luftig {
+  --serif: var(--font-cormorant), Georgia, serif;
+  --max: 1440px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --header-h: 76px;
+  --ease-out: cubic-bezier(.22,.61,.36,1);
+}
+body[data-skrift="bodoni"] .luftig { --serif: var(--font-bodoni), "Libre Bodoni", "Bodoni 72", "Didot", Georgia, serif; }
+body[data-skrift="moderne"] .luftig { --serif: var(--font-dm-sans), system-ui, sans-serif; }
+.luftig { color: var(--lu-ink); font-size: 18px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+.luftig *, .luftig *::before, .luftig *::after { box-sizing: border-box; }
+.luftig a { color: inherit; text-decoration: none; }
+.luftig button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.luftig h2, .luftig p { margin: 0; }
+.luftig img { max-width: 100%; display: block; }
+.luftig a:focus-visible, .luftig button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+body.menu-open { overflow: hidden; }
+body:has(.luftig) { transition: background-color .2s; }
+.luftig .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.luftig .label { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.luftig .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 54px; padding: 0 30px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  transition: transform .25s var(--ease-out), background-color .25s, color .25s, border-color .25s;
+  white-space: nowrap;
+}
+.luftig .btn:hover { transform: translateY(-2px); }
+.luftig .btn-line { border: 1.5px solid currentColor; }
+.luftig .site-header {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--header-h);
+  display: flex; align-items: center;
+  /* Helt gjennomsiktig – bare blur, så innholdet under glir bak menyen */
+  background: transparent;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 0;
+  color: var(--lu-ink);
+  transition: background-color .35s, color .35s, border-color .35s;
+}
+.luftig .site-header.is-hero { background: transparent; color: var(--lu-ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.luftig .site-header.is-light, .luftig .site-header.is-light .brand { color: #fff; }
+.luftig .site-header.is-light .icon-btn:hover { background: rgba(255, 255, 255, .16); }
+.luftig .site-header .wrap { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.luftig .brand { display: inline-flex; align-items: center; color: var(--lu-ink); transition: color .35s; }
+.luftig .brand img { height: 48px; width: auto; max-width: none; transition: filter .35s; }
+.luftig .brand.is-wide img { height: 16px; }
+/* Et ordmerke har litt luft på sidene */
+.luftig .brand.is-wide { padding-inline: 4.13px; }
+.luftig .brand-name { font-family: var(--serif); font-size: 26px; line-height: 1; }
+/* Hvit over mørke og fargede felt, og i menyen når den har hvit tekst */
+.luftig .site-header.is-light .brand img, .luftig .menu.has-white .brand img { filter: brightness(0) invert(1); }
+.luftig .header-right { display: flex; align-items: center; gap: 44px; }
+.luftig .nav { display: flex; align-items: center; gap: 34px; }
+.luftig .header-icons { display: flex; align-items: center; gap: 6px; margin-right: -10px; }
+.luftig .header-icons:empty { display: none; }
+.luftig .icon-btn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; transition: background-color .2s; }
+.luftig .icon-btn:hover { background: rgba(31, 20, 16, .06); }
+.luftig .nav a {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 6px 0; position: relative;
+}
+.luftig .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-out); }
+.luftig .nav a:hover::after, .luftig .nav a.is-active::after { transform: scaleX(1); }
+.luftig .menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; margin-right: -10px; }
+.luftig .menu {
+  position: fixed; inset: 0; z-index: 40;
+  height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--lu-menu); color: var(--lu-menu-text);
+  display: none; flex-direction: column;
+  padding: 0 var(--gutter) calc(28px + env(safe-area-inset-bottom));
+}
+.luftig .menu:focus { outline: none; }
+.luftig .menu.is-open { display: flex; animation: menu-in .35s var(--ease-out) both; }
+.luftig .menu-top { height: var(--header-h); flex: none; display: flex; align-items: center; justify-content: space-between; }
+.luftig .menu-top .brand { color: var(--lu-menu-text); }
+.luftig .menu-close:focus { outline: none; }
+.luftig .menu-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 50%; }
+.luftig .menu-links { display: flex; flex-direction: column; margin-top: 16px; border-top: 1px solid color-mix(in srgb, var(--lu-menu-text) 45%, transparent); }
+.luftig .menu-links a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--lu-menu-text) 45%, transparent);
+  font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 9.5vw, 46px); line-height: 1.1; color: var(--lu-menu-link);
+}
+.luftig .menu-links a svg { flex: none; opacity: .7; transition: transform .25s var(--ease-out); }
+.luftig .menu-links a:active svg, .luftig .menu-links a:hover svg { transform: translateX(4px); }
+.luftig .menu-foot { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+.luftig .menu-meta { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; color: var(--lu-menu-text); }
+.luftig .menu-social { display: flex; gap: 8px; }
+.luftig .menu-social a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--lu-menu-text) 60%, transparent); color: var(--lu-menu-text); }
+.luftig .menu-social a:hover { background: color-mix(in srgb, var(--lu-menu-text) 18%, transparent); }
+@keyframes menu-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .luftig .menu.is-open .menu-links a, .luftig .menu.is-open .menu-foot { animation: rise .5s var(--ease-out) both; }
+  .luftig .menu.is-open .menu-links a:nth-child(2) { animation-delay: .04s; }
+  .luftig .menu.is-open .menu-links a:nth-child(3) { animation-delay: .08s; }
+  .luftig .menu.is-open .menu-links a:nth-child(4) { animation-delay: .12s; }
+  .luftig .menu.is-open .menu-foot { animation-delay: .16s; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.luftig .site-footer { background: var(--lu-footer); color: var(--lu-footer-text); padding-top: 72px; }
+.luftig .foot-credit { margin-top: 40px; padding-block: 18px calc(18px + env(safe-area-inset-bottom)); background: var(--lu-credit); font-size: 13px; letter-spacing: .02em; color: var(--lu-credit-text); text-align: center; }
+.luftig .foot-credit strong { font-weight: 600; color: var(--lu-footer-text); }
+.luftig .foot-credit a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.luftig .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+.luftig .foot-brand { display: flex; flex-direction: column; gap: 22px; }
+.luftig .foot-brand img { width: 128px; }
+.luftig .foot-brand p { font-size: 16px; color: var(--lu-footer-soft); line-height: 1.6; }
+.luftig .foot-col { display: flex; flex-direction: column; gap: 12px; font-size: 17px; }
+.luftig .foot-col .label { color: var(--lu-footer-muted); margin-bottom: 4px; }
+.luftig .foot-col a:hover { color: var(--lu-footer-hover); }
+.luftig .foot-base { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--lu-footer-line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--lu-footer-muted); }
+.luftig .consent {
+  position: fixed; z-index: 45; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+  max-width: 440px; padding: 22px; border-radius: 22px;
+  background: var(--lu-page); color: var(--lu-ink); border: 1px solid var(--lu-line);
+  box-shadow: 0 18px 50px rgba(31, 20, 16, .18);
+  font-size: 15px; line-height: 1.55;
+}
+.luftig .consent[hidden] { display: none; }
+.luftig .consent h2 { font-family: inherit; font-size: 16px; font-weight: 700; letter-spacing: 0; margin-bottom: 6px; }
+.luftig .consent a { text-decoration: underline; text-underline-offset: 3px; }
+.luftig .consent-btns { display: flex; gap: 10px; margin-top: 16px; }
+.luftig .consent-btns .btn { flex: 1; min-height: 48px; padding: 0 18px; }
+@media (min-width: 700px) {
+  .luftig .consent { left: 24px; bottom: 24px; }
+}
+.luftig .foot-base button { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1240px) {
+  .luftig .header-right { gap: 28px; }
+  .luftig .nav { gap: 26px; }
+}
+@media (max-width: 980px) {
+  .luftig { --header-h: 64px; }
+  .luftig .nav, .luftig .header-icons { display: none; }
+  .luftig .menu-btn { display: inline-flex; }
+  .luftig .brand img { height: 40px; }
+  .luftig .brand.is-wide img { height: 13px; }
+  .luftig .brand.is-wide { padding-inline: 3.37px; }
+  .luftig .site-header.is-hero { background: var(--lu-hero-mobile, transparent); }
+  .luftig .foot-grid { grid-template-columns: 1fr 1fr; }
+  .luftig .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .luftig .foot-grid { grid-template-columns: 1fr; }
+}
+.luftig .icon-btn { position: relative; }
+.luftig .cart-count {
+  position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px; background: var(--lu-accent); color: var(--lu-accent-text);
+  font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums;
+}
+.luftig .cart-btn-mobile { display: none; margin-left: auto; }
+@media (max-width: 980px) {
+  .luftig .cart-btn-mobile { display: inline-flex; margin-right: 2px; }
+}
+
+/* Bedriftens vanlige logo i footeren når den ikke har en egen der */
+.luftig .foot-brand img.is-white { filter: brightness(0) invert(1); }
+.luftig .foot-pay { margin-top: 40px; }
+
+/* Knappen øverst til høyre (nav.cta), når bedriften har en */
+.luftig .nav-cta { min-height: 42px; padding: 0 20px; font-size: 12px; }
+.luftig .menu-cta { margin-top: 24px; align-self: flex-start; }
+.luftig .free-shipping { background: var(--lu-footer); color: var(--lu-footer-text); text-align: center; padding: 8px 16px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+
+/* Standardmalens topper (forsidens hero, «Om oss»-toppen) går opp under headeren, som er 76 px her
+   (standardmalens egen er 64 px), og 64 px på mobil */
+.luftig + main .\-mt-16 { margin-top: -76px; }
+.luftig + main .\-mt-16.pt-16 { padding-top: 76px; }
+@media (max-width: 980px) {
+  .luftig + main .\-mt-16 { margin-top: -64px; }
+  .luftig + main .\-mt-16.pt-16 { padding-top: 64px; }
+}
+/* Innholdet har sidens farge: headeren farger body som heroen øverst og footeren nederst, og det skal bare
+   vises når man drar forbi toppen eller bunnen på iPhone */
+.luftig + main { background: var(--lu-page); }
+
+/* ================= Seksjonene i dette oppsettet ================= */
+.luftig + main .container { max-width: 1440px; padding-inline: clamp(20px, 5vw, 72px); }
+
+/* Heroen: små tekster med tettere sperring, og pilen etter teksten på knappen */
+.luftig + main [data-edit="heroImage"] [data-tagg="over"] { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: 1; }
+.luftig + main [data-edit="heroImage"] a[data-element][data-slot="button"] { flex-direction: row-reverse; gap: 14px; min-height: 60px; height: auto; padding: 0 34px 0 38px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.luftig + main [data-edit="heroImage"] a[data-element][data-slot="button"] svg { width: 18px; height: 18px; transition: transform .25s cubic-bezier(.22,.61,.36,1); }
+.luftig + main [data-edit="heroImage"] a[data-element][data-slot="button"]:hover svg { transform: translateX(4px); }
+@media (max-width: 980px) {
+  .luftig + main [data-edit="heroImage"] [data-tagg="over"] { font-size: 12px; }
+  /* Midt på, med strek på begge sider */
+  .luftig + main [data-edit="heroImage"] [data-strek] { justify-content: center; gap: 12px; letter-spacing: .1em; white-space: nowrap; }
+  .luftig + main [data-edit="heroImage"] [data-strek]::before { width: 22px; }
+  .luftig + main [data-edit="heroImage"] [data-strek]::after { content: ""; width: 22px; height: 1px; background: currentColor; flex: none; }
+  /* En logo som overskrift, så bred som skjermen tillater */
+  .luftig + main [data-edit="heroImage"] h1[data-element] img { position: relative; left: 50%; transform: translateX(-50%); width: calc(100vw - 24px); max-width: 600px; margin: 0; }
+}
+/* Stempelet i hjørnet av heroen fra 1120 px */
+@media (min-width: 1121px) {
+  .luftig + main [data-edit="heroImage"] > img { display: block; top: 128px; }
+}
+
+/* Bilde og tekst: teksten over bildet på mobil */
+@media (max-width: 767px) {
+  .luftig + main [data-seksjon="tekst-bilde"] > div:first-child:not(:last-child) { order: 2; }
+}
+
+/* Knappene i seksjonene: 54 px høye, store bokstaver med sperring. «Kant» har bare kant, resten er fylt */
+.luftig + main section:not([data-edit="heroImage"]) a[data-element][data-slot="button"],
+.luftig + main [data-seksjon="nyhetsbrev"] button[type="submit"] { min-height: 54px; height: auto; padding: 0 30px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; }
+.luftig + main section:not([data-edit="heroImage"]) a[data-element][data-variant="outline"] { background: transparent; color: var(--lu-ink); border: 1.5px solid currentColor; box-shadow: none; }
+.luftig + main [data-header-dark] section a[data-element][data-variant="outline"] { color: inherit; }
+.luftig + main section:not([data-edit="heroImage"]) a[data-element][data-variant="default"] { background: var(--merke, var(--primary)); color: var(--lu-button-text, var(--merke-forgrunn, var(--primary-foreground))); border: 0; }
+
+/* Nyhetsbrevet på en flate over hele bredden, med eget felt */
+.luftig + main [data-seksjon="nyhetsbrev"] { background: var(--lu-field); box-shadow: 0 0 0 100vmax var(--lu-field); clip-path: inset(0 -100vmax); }
+.luftig + main [data-seksjon="nyhetsbrev"] input[type="email"] { height: 54px; padding: 0 22px; border: 1.5px solid var(--lu-line); border-radius: 999px; background: #fff; font-size: 17px; color: var(--lu-ink); }
+.luftig + main [data-seksjon="nyhetsbrev"] input[type="email"]:focus { outline: 2px solid var(--lu-accent); outline-offset: 1px; }
+
+/* Overskriftene og brødteksten i seksjonene */
+.luftig + main section h2 { font-size: clamp(40px, 5vw, 72px); line-height: 1.04; letter-spacing: -0.01em; font-weight: 500; }
+.luftig + main section .leading-relaxed { font-size: 18px; line-height: 1.62; }
+
+/* Produktsiden: «Sortene / navn» over navnet, teksten i 18 px, og «Neste» over hele bredden */
+.luftig + main .luftig-smuler { margin-bottom: 18px; font-size: 15px; color: var(--lu-ink-soft); }
+.luftig + main .luftig-smuler a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.luftig + main .luftig-info p:not(.text-sm):not(.text-xs):not(.luftig-smuler) { font-size: 18px; line-height: 1.62; }
+.luftig + main a.luftig-neste { border-radius: 0; box-shadow: 0 0 0 100vmax var(--neste); clip-path: inset(0 -100vmax); padding-inline: 0; }
+/* Knappen på produktkortene: 48 px høy, og hele bredden på små skjermer */
+.luftig + main article button.rounded-full[data-slot="button"] { min-height: 48px; height: auto; padding: 0 24px; font-size: 13px; font-weight: 700; letter-spacing: .14em; justify-content: center; }
+@media (max-width: 560px) {
+  .luftig + main article button.rounded-full[data-slot="button"] { width: 100%; }
+}
