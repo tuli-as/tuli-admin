@@ -10,6 +10,8 @@ database and its own keys.
 Tuli is made in Norway by [Tuli Technologies AS](https://tuli.no). The same code runs the hosted service at
 [tuli.no](https://tuli.no).
 
+![The admin home of a made-up business: getting started, what needs attention, sales and a calendar](docs/images/admin.png)
+
 ## What a business gets
 
 | | |
@@ -29,6 +31,24 @@ Tuli is made in Norway by [Tuli Technologies AS](https://tuli.no). The same code
 | **Roles** | Owners and staff, each limited to the areas they need |
 | **Your own AI assistant** | Connect Claude or another assistant that supports MCP, with a key the owner creates |
 
+## See it
+
+The screenshots show Glød Hudpleie, a made-up business created with `npm run sim`, as described under
+[Get started](#get-started).
+
+| | |
+| --- | --- |
+| ![The website of the made-up business](docs/images/website.png) | ![The editor, with the website and the buttons to save and publish](docs/images/editor.png) |
+| **The website.** One template, in the business's colours and fonts | **The editor.** Changes go into a draft, and nothing is public until you publish |
+| ![The features overview, grouped by what the business wants to do](docs/images/features.png) | ![The product list with stock, prices and status](docs/images/products.png) |
+| **Features.** Turned on and off by the business, with a guide per industry | **The online shop.** Products, variants and stock |
+
+<p>
+  <img src="docs/images/website-phone.png" alt="The website on a phone" width="260">
+  &nbsp;
+  <img src="docs/images/admin-phone.png" alt="The admin on a phone, with a tab bar at the bottom" width="260">
+</p>
+
 The admin works on phones and tablets too, with a tab bar at the bottom. The interface, e-mails and rules are
 Norwegian today: Norwegian Bokmål, Norwegian VAT, Bring and PostNord, and organisation numbers from the Norwegian
 business register.
@@ -42,13 +62,13 @@ npm ci
 createdb plattform_dev
 cp .env.local.example .env.local   # then fill in three values, see docs/installation.md
 npx drizzle-kit migrate --config drizzle.platform.config.ts
-npm run sim -- new hudklinikk
-npm run sim -- fill sim-hudklinikk
+npm run sim -- new hudpleie
+npm run sim -- fill sim-hudpleie
 npm run dev
 ```
 
-Open `http://sim-hudklinikk.localhost:3000` to see the website of a made-up skin clinic, and add `/admin` for its
-admin. The full guide, including how to run it online, is [docs/installation.md](docs/installation.md).
+Open `http://sim-hudpleie.localhost:3000` to see the website of Glød Hudpleie, a made-up skin care salon, and add
+`/admin` for its admin. The full guide, including how to run it online, is [docs/installation.md](docs/installation.md).
 
 **Don't want to run it yourself?** Tuli hosts it for businesses in Norway at [tuli.no](https://tuli.no), and takes care
 of servers, updates, e-mail and payments. Prices are at [tuli.no/priser](https://tuli.no/priser).
