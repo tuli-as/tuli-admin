@@ -44,8 +44,8 @@ describe("eksemplene og veiledningen", () => {
     }
   });
 
-  it("nevner alle tilgangene, delene og pakkene som finnes (docs/lag-en-plugin.md)", () => {
-    const guide = readFileSync("docs/lag-en-plugin.md", "utf8");
+  it("nevner alle tilgangene, delene og pakkene som finnes (docs/creating-a-plugin.md)", () => {
+    const guide = readFileSync("docs/creating-a-plugin.md", "utf8");
     for (const [access, { entry, label }] of Object.entries(ACCESS)) expect(guide).toContain(`| \`${access}\` | \`${entry}\` | ${label} |`);
     for (const entry of OPEN_ENTRIES) expect(guide).toContain(`@tuli/plugin-sdk/${entry}`);
     for (const name of PACKAGES) expect(guide).toContain(`\`${name}\``);

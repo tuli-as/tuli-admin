@@ -1,56 +1,58 @@
-# Bidragsavtalen
+# The contributor agreement
 
-Før en endring fra deg kan tas inn, må du godta bidragsavtalen. Du gjør det én gang, og den gjelder alle bidragene dine
-til Tuli.
+Before a change from you can be taken in, you need to accept the contributor agreement. You do it once, and it covers
+all your contributions to Tuli.
 
-## Hvilken avtale
+## Which agreement
 
-Avtalen er en **Harmony-avtale**, versjon 1.0, fra [harmonyagreements.org](https://www.harmonyagreements.org/), uten
-endringer i teksten. Den finnes i to utgaver:
+The agreement is a **Harmony agreement**, version 1.0, from [harmonyagreements.org](https://www.harmonyagreements.org/),
+with the text unchanged. It comes in two versions:
 
-| Du bidrar … | Avtalen |
+| You contribute … | The agreement |
 | --- | --- |
-| som deg selv | **Harmony Individual Contributor License Agreement** (HA-CLA-I) |
-| for en arbeidsgiver eller et selskap | **Harmony Entity Contributor License Agreement** (HA-CLA-E) |
+| as yourself | **Harmony Individual Contributor License Agreement** (HA-CLA-I) |
+| for an employer or a company | **Harmony Entity Contributor License Agreement** (HA-CLA-E) |
 
-Teksten er skrevet av Harmony-prosjektet og er lisensiert under
+The text is written by the Harmony project and licensed under
 [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-**Avtalen du godtar, med Tulis valg fylt inn:** [HA-CLA-I](https://gist.github.com/ryan0mar/7a5e03ef240919562153832d88fcffa8). Det er denne CLA Assistant viser
-deg i pull requesten.
+**The agreement you accept, with Tuli's choices filled in:** [HA-CLA-I](https://gist.github.com/ryan0mar/7a5e03ef240919562153832d88fcffa8).
+This is the one CLA Assistant shows you on your pull request.
 
-## Hva du godtar
+## What you agree to
 
-- **Du beholder opphavsretten** til det du har skrevet. Du gir Tuli Technologies AS en lisens til å bruke det, også
-  patentene som trengs for bidraget.
-- **Tuli kan lisensiere bidraget ditt under alle lisenser**, også lukkede (valget «Option Five» i avtalen). Det gjør
-  at Tuli kan bruke bidraget både i den åpne koden og i det Tuli har i tillegg, som kassen og driftspanelet.
-- **Tuli lover at bidraget også alltid finnes under lisensen koden har den dagen du sender det**: AGPL-3.0-only for
-  kjernen og pluginene, MIT for `src/plugin-sdk/` og `examples/`.
-- **Det du sender, må være ditt**, eller noe du har lov til å gi videre. Har du det fra andre, skriver du det i
-  pull requesten, med hvor det kommer fra og hvilken lisens det har.
-- Norsk lov gjelder for avtalen.
+- **You keep the copyright** to what you wrote. You give Tuli Technologies AS a licence to use it, including the
+  patents needed for your contribution.
+- **Tuli may license your contribution under any licence**, including closed ones (the «Option Five» choice in the
+  agreement). That lets Tuli use your contribution both in the open code and in what Tuli has on top, such as the cash
+  register and the operations panel.
+- **Tuli promises that your contribution will also always be available under the licence the code has on the day you
+  send it**: AGPL-3.0-only for the core and the plugins, MIT for `src/plugin-sdk/` and `examples/`.
+- **What you send must be yours**, or something you are allowed to pass on. If it comes from someone else, say so in
+  the pull request, with where it comes from and which licence it has.
+- Norwegian law applies to the agreement.
 
-Dette er et sammendrag. Det er avtaleteksten som gjelder.
+This is a summary. The text of the agreement is what counts.
 
-## Valgene i avtalen
+## The choices in the agreement
 
-Harmony-avtalene har noen felt prosjektet fyller inn. For Tuli er de:
+The Harmony agreements have some fields the project fills in. For Tuli they are:
 
-| Feltet | Tuli |
+| Field | Tuli |
 | --- | --- |
-| Prosjektet («We», «Us») | Tuli Technologies AS |
-| Hvordan bidrag sendes | Som pull request til Tulis repo på GitHub |
-| Hva du gjør med noe som ikke er ditt | Skriver i pull requesten hvor det kommer fra og hvilken lisens det har |
-| Lisensene Tuli kan bruke | Option Five: alle lisenser, med løftet om at bidraget også finnes under lisensen koden har da du sendte det |
-| Egen lisens for bilder og annet innhold | Ingen. Option Five gjelder også dem |
-| Lovvalg | Norsk lov |
+| The project («We», «Us») | Tuli Technologies AS |
+| How contributions are sent | As a pull request to Tuli's repository on GitHub |
+| What you do with something that isn't yours | Say in the pull request where it comes from and which licence it has |
+| The licences Tuli may use | Option Five: any licence, with the promise that your contribution is also available under the licence the code had when you sent it |
+| Separate licence for images and other media | None. Option Five covers them too |
+| Governing law | Norwegian law |
 
-## Slik godtar du den
+## How to accept it
 
-- **Som deg selv:** når du sender din første pull request, svarer en robot (CLA Assistant) med en lenke til
-  [avtalen](https://gist.github.com/ryan0mar/7a5e03ef240919562153832d88fcffa8). Du leser den og godtar med GitHub-kontoen din. Det lagres hvem som godtok og når.
-- **For et selskap:** skriv til hei@tuli.no før dere sender den første endringen. Da får dere HA-CLA-E til å
-  signere, med hvem i selskapet som kan bidra.
+- **As yourself:** when you send your first pull request, a bot (CLA Assistant) replies with a link to
+  [the agreement](https://gist.github.com/ryan0mar/7a5e03ef240919562153832d88fcffa8). You read it and accept with your
+  GitHub account. Who accepted, and when, is stored.
+- **For a company:** write to hei@tuli.no before you send your first change. You then get HA-CLA-E to sign, listing who
+  in the company may contribute.
 
-Spørsmål om avtalen sender du til hei@tuli.no.
+Questions about the agreement go to hei@tuli.no.

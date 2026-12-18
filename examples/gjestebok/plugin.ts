@@ -1,7 +1,7 @@
 import { definePlugin } from "@tuli/plugin-sdk";
 
 // Manifestet: det Tuli må vite om pluginen. Ren kode, uten React og server, fordi proxyen og menyen også leser det.
-// Veiledningen står i docs/lag-en-plugin.md.
+// The guide is docs/creating-a-plugin.md.
 
 export default definePlugin({
   // Lagres hos bedriftene når den slås på, så den endres aldri. Tabellene begynner med den (gjestebok_…).

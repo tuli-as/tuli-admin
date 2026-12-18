@@ -1,13 +1,13 @@
-# Det som ikke er Tulis
+# What isn't Tuli's
 
-Koden er Tulis og har lisensen i [LICENSE](LICENSE), bortsett fra det som står her.
+The code is Tuli's and has the licence in [LICENSE](LICENSE), except what is listed here.
 
-## Bildene av bransjene
+## The industry images
 
-`public/tuli/bransjer/` har gratisbilder fra Unsplash, klippet til små runde bilder. De har
-[Unsplash-lisensen](https://unsplash.com/license), ikke lisensen til koden.
+`public/tuli/bransjer/` has free images from Unsplash, cropped to small round pictures. They have the
+[Unsplash License](https://unsplash.com/license), not the licence of the code.
 
-| Fil | Fotograf | Bildet hos Unsplash |
+| File | Photographer | The image on Unsplash |
 | --- | --- | --- |
 | `barberer.webp` | Nate Johnston | https://unsplash.com/photos/a-man-cutting-another-mans-hair-with-a-pair-of-scissors-tgPrIYnW3g4 |
 | `butikk.webp` | Clay Banks | https://unsplash.com/photos/man-in-grey-crew-neck-t-shirt-smiling-to-woman-on-counter-Ox6SW103KtM |
@@ -23,13 +23,13 @@ Koden er Tulis og har lisensen i [LICENSE](LICENSE), bortsett fra det som står 
 | `solstudio.webp` | Margo Evardson | https://unsplash.com/photos/young-woman-in-bikini-relaxing-with-phone-and-sunglasses-Rp7M5hEojUw |
 | `yoga.webp` | Jared Rice | https://unsplash.com/photos/woman-doing-yoga-meditation-on-brown-parquet-flooring-NTyBbu66_SI |
 
-## Skriftene
+## The fonts
 
-Skriftene hentes fra Google Fonts når siden bygges (`next/font/google`), og ligger ikke i repoet. De har
-[SIL Open Font License](https://openfontlicense.org).
+The fonts are fetched from Google Fonts when the site is built (`next/font/google`), and are not in the repository.
+They have the [SIL Open Font License](https://openfontlicense.org).
 
-## Pakkene
+## The packages
 
-Pakkene i `package.json` har sine egne lisenser, som står i hver pakke. Det er bare lisenser som kan brukes sammen
-med AGPL: for det meste MIT, Apache-2.0, ISC og BSD, LGPL for bildebehandlingen i `sharp` (som Next.js bruker), og
-AGPL for `ua-parser-js`, som følger med `@neondatabase/auth`.
+The packages in `package.json` have their own licences, which are in each package. They are only licences that can be
+used together with AGPL: mostly MIT, Apache-2.0, ISC and BSD, LGPL for the image processing in `sharp` (which Next.js
+uses), and AGPL for `ua-parser-js`, which comes with `@neondatabase/auth`.

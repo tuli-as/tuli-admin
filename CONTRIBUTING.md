@@ -1,36 +1,40 @@
-# Bidra
+# Contributing
 
-Takk for at du vil bidra. Lisensen står i [README.md](README.md#lisens).
+Thanks for wanting to help. The licence is described in [README.md](README.md#license).
 
-Før en endring fra deg kan tas inn, godtar du bidragsavtalen, en Harmony-avtale. Du beholder opphavsretten, og Tuli kan
-bruke bidraget under alle lisenser. Hva den sier, og hvordan du godtar den, står i [CLA.md](CLA.md).
+Before a change from you can be taken in, you accept the contributor agreement, a Harmony agreement. You keep the
+copyright, and Tuli may use your contribution under any licence. What it says, and how you accept it, is in
+[CLA.md](CLA.md).
 
-## Kom i gang
+## Getting started
 
-- [README.md](README.md) forklarer hvordan koden henger sammen.
-- [docs/installasjon.md](docs/installasjon.md) går fra en tom maskin til en bedrift som virker.
-- [docs/lag-en-plugin.md](docs/lag-en-plugin.md) og `examples/gjestebok/` viser hvordan en plugin lages. En plugin bruker
-  bare `@tuli/plugin-sdk`, aldri filene i kjernen eller i andre plugins.
+- [README.md](README.md) explains how the code fits together.
+- [docs/installation.md](docs/installation.md) takes you from an empty machine to a business that works.
+- [docs/creating-a-plugin.md](docs/creating-a-plugin.md) and `examples/gjestebok/` show how a plugin is made. A plugin
+  only uses `@tuli/plugin-sdk`, never the files in the core or in other plugins.
 
-## Slik sender du en endring
+## Sending a change
 
-- Godta [bidragsavtalen](CLA.md) første gang. Roboten på pull requesten viser deg hvordan.
-- Én ting per pull request, med noen ord om hva den gjør og hvorfor.
-- Kjør `npm test`, `npx tsc --noEmit` og `npm run lint` før du sender den.
-- Noen hos Tuli leser all koden før den tas inn, også ved hver endring i en plugin. Pluginen kjører i samme server som
-  resten og når hele bedriftens database, så testene alene er ikke nok.
-- Endringen legges inn i Tulis eget repo og kommer med hit i neste kopi.
+- Accept the [contributor agreement](CLA.md) the first time. The bot on your pull request shows you how.
+- One thing per pull request, with a few words on what it does and why.
+- Run `npm test`, `npx tsc --noEmit` and `npm run lint` before you send it.
+- Someone at Tuli reads all the code before it is taken in, also for every change to a plugin. A plugin runs in the
+  same server as everything else and can reach the whole business database, so the tests alone are not enough.
+- Pull requests are not merged here. Your change is added to Tuli's own repository and comes back here with the next
+  copy.
 
-## Regler i koden
+## Rules for the code
 
-- **Ingen nøkler** i koden, i commits eller i testene. `.env.local.example` viser hvilke som finnes.
-- **Ingen ekte bedrifter eller personer.** Bruk oppdiktede navn, som Linde Hudklinikk, i kode, kommentarer og tester.
-- **Ingenting for én bedrift i koden.** Det én bedrift trenger, blir en innstilling eller en del av en plugin, så alle kan
-  bruke det.
-- **`src/closed` er tomt her.** Det er det Tuli har i tillegg, og den åpne koden skal virke uten det.
-- **Kassen og journalen er ikke med.** De er lovregulerte, og Tuli svarer for dem.
+- **No keys** in the code, in commits or in tests. `.env.local.example` shows which ones exist.
+- **No real businesses or people.** Use made-up names, like Linde Hudklinikk, in code, comments and tests.
+- **Nothing for a single business in the code.** What one business needs becomes a setting or part of a plugin, so
+  everyone can use it.
+- **`src/closed` is empty here.** It is what Tuli adds on top, and the open code has to work without it.
+- **The cash register and the journal are not included.** They are regulated, and Tuli answers for them.
+- **Text people see** in the admin and on the websites is in Norwegian Bokmål for now, and only says what the code
+  actually does.
 
-## Sikkerhetsfeil
+## Security issues
 
-Si fra til Tuli direkte, ikke i en issue eller en pull request, så feilen kan rettes før andre ser den. Hvordan står i
-[SECURITY.md](SECURITY.md).
+Tell Tuli directly, not in an issue or a pull request, so the issue can be fixed before others see it. How is
+described in [SECURITY.md](SECURITY.md).

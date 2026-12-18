@@ -1,19 +1,20 @@
-# Sikkerhet
+# Security
 
-Plattformen har kundedata, betaling og innlogging for mange bedrifter. Finner du en sikkerhetsfeil, vil vi gjerne høre
-om den før andre gjør det.
+The platform holds customer data, payments and logins for many businesses. If you find a security issue, we would like
+to hear about it before anyone else does.
 
-## Slik sier du fra
+## How to report
 
-- Send en e-post til **hei@tuli.no** med «Sikkerhet» i emnet.
-- Ikke skriv om feilen i en issue, en pull request eller andre steder der andre kan se den, før den er rettet.
-- Fortell hva feilen er, hvor i koden den er, og hvordan den kan gjenskapes. Et lite eksempel hjelper mye.
-- Prøv aldri feilen mot en bedrift som bruker Tuli, eller mot data som ikke er dine. Bruk en egen installasjon
-  ([docs/installasjon.md](docs/installasjon.md)).
+- Use [private vulnerability reporting](https://github.com/tuli-as/tuli-admin/security/advisories/new) on GitHub, or
+  send an e-mail to **hei@tuli.no** with «Security» in the subject.
+- Don't write about the issue in an issue, a pull request or anywhere else others can see it until it is fixed.
+- Tell us what the issue is, where in the code it is, and how to reproduce it. A small example helps a lot.
+- Never test the issue against a business that uses Tuli, or against data that isn't yours. Use your own installation
+  ([docs/installation.md](docs/installation.md)).
 
-Vi svarer så raskt vi kan, sier fra når feilen er rettet, og nevner deg gjerne hvis du vil.
+We reply as quickly as we can, let you know when the issue is fixed, and are happy to credit you if you want.
 
-## Hva som gjelder
+## What this covers
 
-- Koden i dette repoet: kjernen, de åpne pluginene og `@tuli/plugin-sdk`.
-- Plugins fra andre har sine egne eiere. Si fra til dem, og gjerne til oss hvis feilen ligger i kjernen eller SDK-en.
+- The code in this repository: the core, the open plugins and `@tuli/plugin-sdk`.
+- Plugins from others have their own owners. Tell them, and preferably us too if the issue is in the core or the SDK.

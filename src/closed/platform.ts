@@ -1,6 +1,6 @@
 import type { Platform } from "@/lib/tenant/platform";
 
-// Din egen installasjon, fra miljøvariablene (docs/installasjon.md). Uten PLATFORM_DOMAIN er bedriftene på
+// Din egen installasjon, fra miljøvariablene (docs/installation.md). Uten PLATFORM_DOMAIN er bedriftene på
 // <id>.localhost, på denne maskinen
 const domain = process.env.PLATFORM_DOMAIN?.trim().toLowerCase() || "localhost";
 // example.com er satt av til eksempler, så e-post dit når aldri noen

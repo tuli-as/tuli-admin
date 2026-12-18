@@ -1,6 +1,6 @@
 /**
  * Who runs this installation, and where (src/closed/platform.ts). Tuli's own values are in that file; in the open copy
- * it is replaced by one that reads them from the environment, so nothing there points at Tuli (docs/installasjon.md).
+ * it is replaced by one that reads them from the environment, so nothing there points at Tuli (docs/installation.md).
  */
 export interface Platform {
   /** As people say it: «Tuli» */
