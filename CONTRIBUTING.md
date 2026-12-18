@@ -34,3 +34,4 @@ bruke bidraget under alle lisenser. Hva den sier, og hvordan du godtar den, stå
 
 Si fra til Tuli direkte, ikke i en issue eller en pull request, så feilen kan rettes før andre ser den. Hvordan står i
 [SECURITY.md](SECURITY.md).
+
